@@ -1,0 +1,24 @@
+@extends('layouts.app')
+
+@section('title', 'Welcome')
+
+@section('content')
+<div class="card">
+    <h1>{{ app_name }}</h1>
+    <p>Let's get started.  This page was rendered by
+       <code>APP/HTTP/CONTROLLERS/WELCOMECONTROLLER.COM</code> and the Blade
+       template <code>RESOURCES/VIEWS/WELCOME.BLADE</code>, compiled to DCL.</p>
+    <table>
+        <tr><th>Framework</th><td>Laravel for DCL {{ framework_version }}</td></tr>
+        <tr><th>Node</th><td>{{ node }}</td></tr>
+        <tr><th>VMS version</th><td>{{ vms_version }}</td></tr>
+        <tr><th>Process mode</th><td>{{ f$mode() }}</td></tr>
+    </table>
+@if (f$mode() .eqs. "NETWORK")
+    <p>You are talking to a network process created by the TCP/IP
+       auxiliary server, one per connection.</p>
+@else
+    <p>This response was rendered without a network connection.</p>
+@endif
+</div>
+@endsection

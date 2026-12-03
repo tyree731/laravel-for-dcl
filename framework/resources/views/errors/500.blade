@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ code }} | Server Error</title>
+    <style>
+        body { font-family: ui-sans-serif, system-ui, sans-serif; margin: 2rem;
+               background: #fdfdfc; color: #1b1b18; }
+        .badge { background: #f53003; color: white; padding: 0.2rem 0.6rem;
+                 border-radius: 4px; font-weight: 600; }
+        pre { background: #1b1b18; color: #fdfdfc; padding: 1rem;
+              border-radius: 6px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <p><span class="badge">{{ code }}</span> Server Error</p>
+@if (message .nes. "Internal Server Error")
+    <h2>Unhandled condition</h2>
+    <pre>{{ message }}</pre>
+    <p>{{ lv_req_method }} {{ lv_req_path }} &middot; set APP_DEBUG=false to hide
+       these details.</p>
+@endif
+</body>
+</html>

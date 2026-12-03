@@ -1,0 +1,30 @@
+$!
+$! {{ path }} - {{ class }} middleware
+$!
+$! P1 is HANDLE before the route's action and AFTER once it has run.
+$! Answering during HANDLE (ABORT, REDIRECT, RESPONSE) ends the request.
+$! Register an alias in BOOTSTRAP/APP.COM:
+$!      $ application with_middleware /alias=({{ name }}={{ class }})
+$!
+$       verify = f$trnlnm("LARAVEL$VERIFY")
+$       old_verify = f$verify(verify)
+$       status = 1
+$       if p1 .eqs. "HANDLE"
+$       then
+$!          Inspect the request here; for example:
+$!          $ request header agent "User-Agent" ""
+$       endif
+$       if p1 .eqs. "AFTER"
+$       then
+$!          Adjust the response here; for example:
+$!          $ response header "X-{{ class }}" "handled"
+$       endif
+$       exit status + (0 * f$verify(old_verify))
+$!
+$!+
+$! Description:   {{ class }} middleware.
+$! Author:        {{ author }}
+$! Date written:  {{ date }}
+$! Modification history:
+$!     {{ date }}  1.0  Created by ARTISAN MAKE:MIDDLEWARE.
+$!-

@@ -1,0 +1,20 @@
+$!
+$! {{ path }} - {{ class }}
+$!
+$! Each "$test_...: subroutine" is one test, run by ARTISAN TEST.
+$!
+$       call 'p1'
+$       exit $status
+$!
+$test_the_home_page_returns_a_successful_response: subroutine
+$       test get "/"
+$       assert status 200
+$       endsubroutine
+$!
+$!+
+$! Description:   {{ class }}.
+$! Author:        {{ author }}
+$! Date written:  {{ date }}
+$! Modification history:
+$!     {{ date }}  1.0  Created by ARTISAN MAKE:TEST.
+$!-

@@ -1,0 +1,13 @@
+$!
+$! {{ path }} - The {{ class }} model.
+$!
+$       model define {{ class }} /table={{ table }} /fillable=()
+$       exit 1
+$!
+$!+
+$! Description:   The {{ class }} model.
+$! Author:        {{ author }}
+$! Date written:  {{ date }}
+$! Modification history:
+$!     {{ date }}  1.0  Created by ARTISAN MAKE:MODEL.
+$!-

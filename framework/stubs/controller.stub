@@ -1,0 +1,24 @@
+$!
+$! {{ path }} - {{ class }}
+$!
+$! The router passes the method as P1; route parameters are already local
+$! symbols.  Route to it with:  $ route get "/path" "{{ class }}@index"
+$!
+$       verify = f$trnlnm("LARAVEL$VERIFY")
+$       old_verify = f$verify(verify)
+$       call 'p1'
+$       status = $status
+$       exit status + (0 * f$verify(old_verify))
+$!
+$index: subroutine
+$       response make "{{ class }}@index"
+$       exit $status
+$       endsubroutine
+$!
+$!+
+$! Description:   {{ class }}.
+$! Author:        {{ author }}
+$! Date written:  {{ date }}
+$! Modification history:
+$!     {{ date }}  1.0  Created by ARTISAN MAKE:CONTROLLER.
+$!-

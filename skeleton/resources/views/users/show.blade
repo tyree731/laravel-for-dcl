@@ -1,0 +1,17 @@
+@extends('layouts.app')
+
+@section('title', 'User')
+
+@section('content')
+<h1>{{ user.name }}</h1>
+<table>
+    <tr><th>Id</th><td>{{ user.id }}</td></tr>
+    <tr><th>Email</th><td>{{ user.email }}</td></tr>
+    <tr><th>Created</th><td>{{ user.created_at }}</td></tr>
+</table>
+<form method="POST" action="/users/{{ user.id }}">
+    <input type="hidden" name="_method" value="DELETE">
+    <button type="submit">Delete</button>
+</form>
+<p><a href="/users">All users</a></p>
+@endsection

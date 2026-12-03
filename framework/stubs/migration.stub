@@ -1,0 +1,25 @@
+$!
+$! {{ path }}
+$!
+$! ARTISAN MIGRATE calls UP; ARTISAN MIGRATE:ROLLBACK calls DOWN.
+$!
+$       call 'p1'
+$       exit $status
+$!
+$up: subroutine
+$       schema create {{ table }} name /timestamps
+$       exit $status
+$       endsubroutine
+$!
+$down: subroutine
+$       schema drop {{ table }}
+$       exit $status
+$       endsubroutine
+$!
+$!+
+$! Description:   {{ name }}.
+$! Author:        {{ author }}
+$! Date written:  {{ date }}
+$! Modification history:
+$!     {{ date }}  1.0  Created by ARTISAN MAKE:MIGRATION.
+$!-

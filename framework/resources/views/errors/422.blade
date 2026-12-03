@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>422 | Unprocessable Content</title>
+    <style>
+        body { font-family: ui-sans-serif, system-ui, sans-serif; margin: 2rem;
+               color: #1b1b18; }
+        li { color: #f53003; margin: 0.3rem 0; }
+    </style>
+</head>
+<body>
+    <h1>Please correct the following:</h1>
+    <ul>
+@foreach (error in errors)
+        <li><strong>{{ error.field }}</strong>: {{ error.message }}</li>
+@endforeach
+    </ul>
+    <p><a href="javascript:history.back()">Go back</a></p>
+</body>
+</html>

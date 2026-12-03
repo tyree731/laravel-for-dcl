@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Laravel for DCL')</title>
+    <style>
+        body { font-family: ui-sans-serif, system-ui, sans-serif; margin: 0;
+               background: #fdfdfc; color: #1b1b18; }
+        header, main, footer { max-width: 56rem; margin: 0 auto; padding: 1.5rem; }
+        header a { color: #f53003; font-weight: 600; text-decoration: none; }
+        nav a { margin-left: 1rem; color: #1b1b18; }
+        code, pre { background: #f2f2ee; padding: 0.1rem 0.3rem; border-radius: 4px; }
+        .card { border: 1px solid #e3e3e0; border-radius: 8px; padding: 1.5rem; }
+        footer { color: #706f6c; font-size: 0.875rem; }
+        table { border-collapse: collapse; } td, th { padding: 0.3rem 0.8rem; text-align: left; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/">Laravel for DCL</a>
+        <nav style="display:inline">
+            <a href="/users">Users</a>
+            <a href="/hello">Hello</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+    <main>
+@yield('content')
+    </main>
+    <footer>
+        {{-- lv_version is the framework version --}}
+        Laravel for DCL v{{ lv_version }} &middot; served by a DCL command procedure
+    </footer>
+</body>
+</html>

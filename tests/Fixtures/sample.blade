@@ -1,0 +1,22 @@
+{{-- A Blade fixture for TESTS/UNIT/BLADE_TEST.COM --}}
+<h1>{{ title }}</h1>
+<p>{!! raw !!}</p>
+@if (count .gt. 1)
+<p>Many</p>
+@elseif (count .eq. 1)
+<p>One</p>
+@else
+<p>None</p>
+@endif
+@isset(missing)
+<p>Should not appear</p>
+@endisset
+<ul>
+@foreach (planet in planets)
+<li>{{ loop_iteration }}. {{ planet.name }} ({{ planet.moons }})</li>
+@endforeach
+</ul>
+@dcl
+greeting = "Hello from " + "DCL"
+@enddcl
+<p>{{ greeting }}</p>

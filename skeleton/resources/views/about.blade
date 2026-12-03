@@ -1,0 +1,17 @@
+@extends('layouts.app')
+
+@section('title', 'About')
+
+@section('content')
+@dcl
+$       features = "Routing,Controllers,Middleware,Blade views,Artisan," + -
+                   "Eloquent on RMS,Validation,Logging,Testing"
+@enddcl
+<h1>About</h1>
+<p>Laravel for DCL maps Laravel's signature designs onto OpenVMS DCL:</p>
+<ul>
+@foreach (feature in features)
+    <li>{{ feature }}</li>
+@endforeach
+</ul>
+@endsection

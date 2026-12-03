@@ -1,0 +1,19 @@
+$!
+$! {{ path }} - ARTISAN {{ name }}
+$!
+$! Arguments are in LV_ARG_2 ... LV_ARG_n and qualifiers in LV_Q_name.
+$! The Description line below is what ARTISAN LIST shows.
+$!
+$       verify = f$trnlnm("LARAVEL$VERIFY")
+$       old_verify = f$verify(verify)
+$       status = 1
+$       component info "{{ name }} ran."
+$       exit status + (0 * f$verify(old_verify))
+$!
+$!+
+$! Description:   Command description
+$! Author:        {{ author }}
+$! Date written:  {{ date }}
+$! Modification history:
+$!     {{ date }}  1.0  Created by ARTISAN MAKE:COMMAND.
+$!-

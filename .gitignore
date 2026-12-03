@@ -1,0 +1,22 @@
+# Kits made by KIT/BUILD_KIT.COM: the staged tree, PCSI kit, saveset, ZIP.
+/dist/
+*.pcsi
+*.PCSI
+*.bck
+*.BCK
+*.zip
+*.ZIP
+
+# Environment files hold the APP_KEY.  RUN_TESTS.COM makes the skeleton's
+# from .env.example when it is missing; LARAVEL NEW makes an application's.
+.env
+
+# Older versions of files (BLADE_TEST.COM;2) left by the DCL interpreter.
+*;[0-9]*
+
+# The skeleton's runtime files (logs, RMS data, compiled views, caches) are
+# ignored by the .gitignore in each of those directories, which also keeps
+# the directory in the repository and in the kits.
+
+# Host clutter.
+.DS_Store
